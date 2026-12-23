@@ -136,3 +136,26 @@ Part 4: Neural Architecture, Modifications & Global Enforcement
 28. Clearinghouse Bureaucracy & Political Bias
 • The Attack: Critics argue a government-administered Public Human Knowledge Fund or rate board will become bloated, slow, or politically biased in distributing funds.
 • AGLS Resolution: Tier-1+ payouts route 100% algorithmically via deterministic manifest splits with zero human discretion, while Tier-0 Public Knowledge Funds distribute automatically via transparent statutory formulas to accredited public education and open research institutions.
+
+
+6. Threat Model & Adversarial Resiliency
+To ensure enterprise readiness and verifiable royalty integrity, AGLS addresses the primary technical, privacy, and economic attack vectors as follows:
+1. Generalization Collapse (Per-Author Weight Freezing)
+• Attack / Objection: Binding training data lineage to model parameters forces memorization and destroys out-of-distribution generalization.
+• AGLS Resolution: Weight updates (ΔW) remain fully distributed across the network during backpropagation. AGLS reads error gradients only on the final converged feature circuits to record causal lineage without freezing individual weights per author.
+2. Training Compute Bottleneck (Causal Tracing Overhead)
+• Attack / Objection: Identifying causal feature circuits on every training step introduces prohibitive compute overhead compared to standard backpropagation.
+• AGLS Resolution: AGLS reuses the gradient signals already computed during standard backpropagation to identify which features drove a prediction error (Loss > ε_loss). Evaluating the final converged circuit state eliminates intermediate checkpoint overhead and preserves baseline training throughput.
+3. Side-Channel Prompt Inference (Feature Telemetry Leakage)
+• Attack / Objection: Exporting granular feature_id firing counts leaks proprietary business logic or sensitive user prompt topics outside the corporate firewall.
+• AGLS Resolution: All feature-to-author royalty calculations execute strictly inside the vendor's local compute boundary. Prompts, outputs, and raw feature_id counts are discarded locally; only aggregated final per-author payout totals leave the firewall.
+4. Lineage Laundering (Synthetic Data & Distillation Stripping)
+• Attack / Objection: Model builders can wash out human author shares by distilling a model or training downstream models on synthetic AI-generated rollouts.
+• AGLS Resolution: AGLS enforces formal genetic recombination and mutation rules across transformations. Any synthetic data or child feature derived from existing parent features automatically inherits proportional upstream SHA-256 lineage hashes rather than resetting to zero.
+5. Tier-0 Commons Inflation (Unpaid Public-Domain Classification)
+• Attack / Objection: Vendors can dodge royalties by classifying the majority of foundational model features as unpaid Tier-0 Shared Human Commons.
+• AGLS Resolution: AGLS places a strict evidentiary burden of proof on Tier-0 claims, requiring verifiable provenance from public-domain corpora (e.g., pre-1920s historical text). Misclassifying modern code, media, or specialized reasoning as Tier-0 triggers audit failure, statutory IP liability, and disqualification from enterprise and government procurement.
+6. Local Metering Tampering (Usage Underreporting)
+• Attack / Objection: A dishonest operator with root access could modify the local metering binary to underreport commercial usage.
+• AGLS Resolution: Like standard enterprise software licensing (e.g., Windows, Oracle, or SAP), AGLS anchors enforcement in contractual audit rights, runtime attestation, and statutory IP liability—creating an immutable cryptographic paper trail that makes usage fraud legally and commercially untenable for regulated enterprises.
+

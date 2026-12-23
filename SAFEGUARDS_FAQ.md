@@ -110,3 +110,29 @@ Part 3: Legal, Constitutional & Global Enforcement
 
 • The Attack: Giant corporations offer to write the technical compliance standards to make them too expensive for startups and independent builders.
 • AGLS Resolution: Technical standards and token rate schedules are written exclusively using public funds and independent experts—with zero corporate lobbyist participation.
+
+Part 4: Neural Architecture, Modifications & Global Enforcement
+21. Neural Superposition & Polysemanticity
+• The Attack: Frontier labs claim neural networks blend millions of concepts together into entangled weights ("superposition"), making it mathematically impossible to trace an output back to discrete human authors.
+• AGLS Resolution: By separating distributed generalization from discrete sparse feature circuits—and utilizing near-orthogonal feature packing with sparse recovery—AGLS isolates the exact active features responsible for resolving prediction errors, enabling fast, causal per-token attribution during backpropagation.
+22. Model Compression, Quantization & Pruning ("Gene Editing")
+• The Attack: Enterprises quantize (FP16 → INT4) or prune model weights for edge deployment, altering the file's cryptographic hash and claiming the original genetic manifest no longer applies.
+• AGLS Resolution: Pruning, quantization, and weight compression are governed as post-training "gene editing." Any commercial optimization pass must execute under certified logging and append its transformation record to the model's immutable SHA-256 genetic chain.
+23. Legacy Model "Takings Clause" & Retroactive Confiscation
+• The Attack: Tech companies sue claiming that banning unlogged legacy models after the grace period unconstitutionally confiscates billions of dollars in prior investments.
+• AGLS Resolution: Legacy models are already encumbered by massive unresolved copyright and IP infringement litigation. AGLS offers a statutory transition safe harbor—allowing legacy models to settle past scraping liabilities through escrow royalties while phasing in natively logged architectures.
+24. End-User & Consumer Burden
+• The Attack: Critics claim everyday consumers, students, and workers will be forced to install complex cryptographic meters or pay direct micro-fees every time they ask a chatbot a question.
+• AGLS Resolution: Compliance and metering sit strictly on commercial service providers and commercial self-hosted operators. For everyday consumers and non-commercial learners, using AI remains completely seamless and business as usual.
+25. Offshore & Adversary Jurisdiction Defection
+• The Attack: Foreign competitors or adversarial states train unlogged models offshore and sell services or AI-generated products into compliant markets to undercut domestic firms.
+• AGLS Resolution: Like U.S. worldwide tax jurisdiction and export/entity-list controls, AGLS certification is a mandatory condition for domestic market access, cloud hosting, app distribution, and financial payment rails—applying equally to domestic firms, allies, and foreign adversaries.
+26. Razor-Thin AI Margins & Token Pricing
+• The Attack: Labs argue that GPU and energy costs leave razor-thin margins, making per-token creator royalties economically impossible.
+• AGLS Resolution: A business model that relies on unpaid raw materials is subsidized extraction, not efficiency. Providers price commercial tokens to cover real input costs—naturally eliminating low-value AI slop while ensuring human creators get paid.
+27. Orphan Works & Unclaimed Author Escrow
+• The Attack: Valuable historical works have anonymous, unreachable, or deceased authors, creating deadlocked escrow accounts that freeze royalty distribution.
+• AGLS Resolution: Royalties bound to verified historical works that remain unclaimed after a statutory window (e.g., 5 years) automatically roll over into the Tier-0 Public Human Knowledge Fund to support living students, libraries, and open scientific research.
+28. Clearinghouse Bureaucracy & Political Bias
+• The Attack: Critics argue a government-administered Public Human Knowledge Fund or rate board will become bloated, slow, or politically biased in distributing funds.
+• AGLS Resolution: Tier-1+ payouts route 100% algorithmically via deterministic manifest splits with zero human discretion, while Tier-0 Public Knowledge Funds distribute automatically via transparent statutory formulas to accredited public education and open research institutions.

@@ -1,40 +1,53 @@
-**The AI Genetic Lineage Standard (AGLS)**
+# The AI Genetic Lineage Standard (AGLS)
 
-Keeping human creators connected to AI—through verifiable feature provenance, local token metering, and enforceable law.
-"Walking into a bookstore and photographing every page of a magazine is not 'reading.' Scraping the internet with a machine to commercialize human work is extraction, not free speech."
+**Keeping human creators connected to AI—through verifiable feature provenance, local privacy-preserving metering, and enforceable law.**
 
-The Problem
+> *"Walking into a bookstore and photographing every page of a magazine is not 'reading.' Scraping the internet with a machine to commercialize human work is extraction, not free speech."*
 
-• Humans become a depreciating asset: AI absorbs human work once, dissolves it into opaque weights, and replaces creators with their own uncredited labor.
-• Discovery and talent dry up: Humans build intuition by wrestling with unsolved problems and stumbling onto new ones. Black-box AI flattens problems into unattributed answers and breaks the human discovery chain.
+---
 
-The 4-Step Fix
+## The Problem
 
-1. Training Birth Certificates: Gradient descent stays distributed so the model generalizes, but when an error occurs (Loss > ε), the system binds the verified human data (Pool X) to the specific feature circuit(s) reshaped to fix it.
-2. Built-In Self-Regulation:
-	• Zero Loss = Zero Claim: Known facts trigger no update and no royalty claim.
-	• Misfire Penalties: Features that fire inappropriately lose credit points—preventing noise from draining payouts.
-3. Local Privacy-Preserving Metering: An on-premise meter counts feature activations per token inside the company's firewall. Zero prompts or outputs ever leave the building.
-4. Two-Tier Payouts + The Enforcement Lever:
-	• Authored IP: Token royalties pay the verified human authors behind active features.
-	• Shared Human Commons: Physics, math, and basic grammar fund a Public Human Knowledge Fund for education and research.
-	• The Lever: After a grace period, unlogged models are banned from government procurement and commercial use (personal and university learning stay free).
+* **Humans become a depreciating asset:** AI absorbs human work once, dissolves it into opaque weights, and replaces creators with their own uncredited labor.
+* **Discovery and talent dry up:** Humans build intuition by wrestling with unsolved problems and stumbling onto new ones. Black-box AI flattens problems into unattributed answers and breaks the human discovery chain.
 
-Tell Me Where I'm Wrong (Contribute)
+---
 
-This is an open draft. Whether you think it's flawed or want to make it stronger, jump in:
-• Break it: Open an Issue to point out loopholes, technical flaws, or where this fails.
-• Improve it: Open a PR to sharpen the legal or technical specs.
-• Note: Open to independent individuals, researchers, and creators only—no corporate lobbying.
+## The 4-Step Fix
 
-Deep Dives
+1. **Training Birth Certificates:** Gradient descent stays distributed so the model generalizes, but when an error occurs ($\mathcal{L} > \varepsilon_{\text{loss}}$), the system binds verified human data (`Pool X`) to the discrete sparse feature circuits reshaped to fix it—preserving SHA-256 genetic lineage across fine-tuning, distillation, quantization, RLHF, synthetic rollouts, and runtime RAG.
+2. **Built-In Self-Regulation:**
+   * **Zero Loss = Zero Claim:** Known facts trigger no update and no royalty claim.
+   * **Misfire Penalties:** Features that fire inappropriately on baseline validation lose credit weight—preventing noise from draining payouts.
+3. **Local Privacy-Preserving Metering:** A cryptographically attested meter runs locally inside the operator's secure compute boundary. Prompts, outputs, and raw `feature_id` counts are destroyed in RAM—only signed per-author payout totals and aggregate token counts ever leave the firewall.
+4. **Two-Tier Payouts + The Enforcement Lever:**
+   * **Tier-1+ Authored IP:** Micro-token royalties route algorithmically to the verified human authors behind active feature circuits and runtime retrieval documents.
+   * **Tier-0 Shared Human Commons:** Physics, pure math, basic grammar, and pre-1928 public-domain works fund a **Public Human Knowledge Fund** for public K–12/higher education, open basic science, and early-career discovery fellowships.
+   * **The Lever:** After an 18–24 month transition grace period, unlogged models are banned from government procurement and domestic commercial market access—while personal learning and non-commercial university research remain completely free.
 
-• LEGISLATIVE_PROPOSAL.md — Statutory framework, grace period, and commercial/gov bans
-• TECHNICAL_PROTOCOL.md — Training attribution, misfire penalties, and local metering
-• ECONOMICS_AND_COMMONS.md — Authored IP vs. Human Commons Fund and token royalties
-• SAFEGUARDS_FAQ.md — 20 edge cases already addressed
-• CONTRIBUTING.md — Contributor rules
+---
 
-License
+## Repository Deep Dives
 
-CC BY-SA 4.0 — Credit the author(s) and keep derivative standards open.
+* **[`LEGISLATIVE_PROPOSAL.md`](./LEGISLATIVE_PROPOSAL.md)** — Model statutory framework (*The AI Genetic Lineage & Human Authorship Act*), burden of proof, transformation chain-of-custody, market/procurement bans, whistleblower enforcement, and anti-capture governance.
+* **[`TECHNICAL_PROTOCOL.md`](./TECHNICAL_PROTOCOL.md)** — Engineering specification for sparse feature circuit isolation, $\mathcal{L} > \varepsilon_{\text{loss}}$ gradient attribution, SHA-256 lineage DAG inheritance, spectral weight fingerprinting, and TEE local enclave metering.
+* **[`ECONOMICS_AND_COMMONS.md`](./ECONOMICS_AND_COMMONS.md)** — Revenue-indexed micro-token rate formula ($R_{\text{token}}$), Tier-1+ vs. Tier-0 payout splits, $25 escrow thresholds, 5-year orphan-work rollovers, anti-Sybil velocity caps, and unit economics.
+* **[`SAFEGUARDS_FAQ.md`](./SAFEGUARDS_FAQ.md)** — **29 sealed loopholes** covering synthetic laundering, batch-order bias, distillation, quantization, RAG/long-context bypasses, First Amendment challenges, offshore defection, and the 6-part engineering threat model.
+* **[`CONTRIBUTING.md`](./CONTRIBUTING.md)** — Contribution rules, independent-contributor policy, and open red-team challenges.
+
+---
+
+## Tell Me Where I'm Wrong (Contribute)
+
+This is an open draft. Whether you think it is flawed or want to make it stronger, jump in:
+
+* **Break it:** Open an Issue to point out technical loopholes, cryptographic bypasses, or legal weaknesses.
+* **Improve it:** Open a Pull Request to sharpen the statutory language, mathematical formulas, or reference implementations.
+* **Independence Policy:** Open to independent individuals, academic researchers, and creators only—no corporate lobbying or trade-association participation.
+
+---
+
+## Author & License
+
+**Author:** T Sul (Independent Researchers)  
+**License:** [CC BY-SA 4.0](https://creativecommons.org) — Credit the author(s) and keep all derivative standards open.

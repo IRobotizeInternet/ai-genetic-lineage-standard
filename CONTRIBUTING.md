@@ -1,20 +1,41 @@
-Contributing to the AI Genetic Lineage Standard (AGLS)
+# Contributing to the AI Genetic Lineage Standard (AGLS)
 
-Thank you for helping strengthen a standard designed to protect human authorship, scientific discovery, and long-term human agency.
+**Founding Author:** T Sul  
+**License:** [CC BY-SA 4.0](https://creativecommons.org)
 
-Independence & Anti-Capture Policy
+Thank you for helping stress-test, refine, and harden the **AI Genetic Lineage Standard (AGLS)**. Because this standard exists to protect human authorship and prevent corporate capture, all contributions follow strict independence and attribution rules.
 
-To preserve the integrity of this standard and prevent regulatory capture:
-• Independent Contributors Only: Contributions are welcome from individual engineers, legal scholars, economists, authors, artists, students, and public-interest researchers.
-• No Corporate Lobbying: Pull requests or policy edits submitted on behalf of commercial AI corporations, industry trade associations, or paid lobbyists will be closed.
+---
 
-How You Can Help
+## 1. Who Can Contribute (Independence Policy)
 
-1. Stress-Test for New Loopholes ("Find More Holes"): Open an Issue describing any technical, legal, constitutional, or economic edge case where commercial entities might bypass genetic lineage or underpay creators.
-2. Refine Statutory Language: Propose clearer definitions, audit procedures, or jurisdictional adaptations in LEGISLATIVE_PROPOSAL.md.
-3. Formalize Verification & Metering Specs: Contribute cryptographic manifest schemas, tamper-evident local metering designs, or statistical audit tests in TECHNICAL_PROTOCOL.md.
+AGLS is an open civic, technical, and legal specification maintained exclusively by independent people:
+* **Welcome:** Independent researchers, software engineers, cryptographers, legal scholars, economists, artists, writers, students, and everyday builders acting in their personal capacity.
+* **Not Permitted:** Corporate lobbyists, AI trade associations, corporate government-affairs teams, or PR representatives submitting edits on behalf of commercial AI vendors.
 
-Submission Guidelines
+By opening an Issue or Pull Request, you affirm that your contribution represents your own independent analysis and is not funded or directed by a commercial AI enterprise or lobbying organization.
 
-• Keep proposals clear, concrete, and grounded in verifiable mechanisms.
-• By submitting a contribution, you agree that your contribution is licensed under the repository's Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0) license.
+---
+
+## 2. How to Contribute
+
+### A. Red-Team / "Break It" Issues
+We actively want adversarial reviews. Open an Issue tagged `[Red-Team]` if you find:
+* **Technical or Cryptographic Bypasses:** Ways to strip manifests, evade spectral fingerprinting, launder synthetic data, or spoof local enclave metering.
+* **Legal or Statutory Loopholes:** Constitutional vulnerabilities, jurisdictional gaps, or regulatory workarounds in `LEGISLATIVE_PROPOSAL.md`.
+* **Economic Exploits:** Ways to game $R_{\text{token}}$ rate indexing, Sybil velocity caps, or Tier-0 vs. Tier-1+ splits in `ECONOMICS_AND_COMMONS.md`.
+
+### B. Pull Requests ("Improve It")
+Open a Pull Request if you would like to:
+* Sharpen mathematical formulations in `TECHNICAL_PROTOCOL.md` or `ECONOMICS_AND_COMMONS.md`.
+* Draft reference code (e.g., sparse feature attribution prototypes, manifest schema validators, or local enclave settlement simulators).
+* Add sealed edge cases to `SAFEGUARDS_FAQ.md` (continuing from #30 onward).
+* Translate any specification document into additional languages.
+
+---
+
+## 3. Contributor Lineage & Attribution
+
+In keeping with the core philosophy of AGLS:
+* Every accepted Pull Request or substantial Red-Team Issue that seals a loophole will be permanently credited in the repository's **Contributors & Lineage Log**.
+* All contributions are licensed under **CC BY-SA 4.0**, ensuring the standard and every derivative work remain free, open, and attributed to their human authors.

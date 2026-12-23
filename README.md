@@ -1,4 +1,4 @@
-The AI Genetic Lineage Standard (AGLS)
+**The AI Genetic Lineage Standard (AGLS)**
 
 Keeping human creators connected to AI—through verifiable feature provenance, local token metering, and enforceable law.
 "Walking into a bookstore and photographing every page of a magazine is not 'reading.' Scraping the internet with a machine to commercialize human work is extraction, not free speech."

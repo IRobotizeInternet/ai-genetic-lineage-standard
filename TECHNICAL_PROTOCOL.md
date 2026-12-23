@@ -35,6 +35,18 @@ A model's GeneticManifest is an append-only, cryptographically chained record (S
 
 5. On-Premise Privacy-Preserving Inference Metering
 
+   [User Prompt: a, c, d, e, f, g] ──► [Model Inference Engine (Local)]
+                                            │
+                                (Fires Features f1, f4)
+                                            │
+                                            ▼
+                               [On-Premise Feature Meter]
+                               (Prompts/Outputs Discarded)
+                                            │
+                          Exports Signed Aggregated Counts Only:
+                        { "feature_id": "f1", "tokens": 1420000 }
+
+
 To protect enterprise trade secrets and user privacy (HIPAA, GDPR, CCPA), inference metering operates strictly inside the operator's local compute boundary:
 Show Code
 Download diagram SVG

@@ -22,9 +22,11 @@ def train_with_lineage(
     feature_credit = {f: {} for f in range(model.n_features)}
     all_training_docs = [(doc, True) for doc in corpus] + [(doc, False) for doc in (unlogged_docs or [])]
 
-    for epoch in range(epochs):
+    print(f"Training AGLSModel on {len(all_training_docs)} passages for {epochs} epochs...", flush=True)
+    for epoch in range(1, epochs + 1):
         shuffled = list(all_training_docs)
         random.shuffle(shuffled)
+        epoch_loss = 0.0
 
         for doc, is_logged in shuffled:
             words = doc["text"].split()
@@ -36,6 +38,7 @@ def train_with_lineage(
             z.retain_grad()
             loss = F.cross_entropy(logits.reshape(-1, model.vocab_size), y.reshape(-1))
             loss.backward()
+            epoch_loss += loss.item()
 
             if is_logged and loss.item() > eps_loss and z.grad is not None:
                 contrib = torch.clamp(-z * z.grad, min=0.0).sum(dim=(0, 1)).detach()
@@ -48,6 +51,11 @@ def train_with_lineage(
                         )
 
             optimizer.step()
+
+        if epoch % 50 == 0 or epoch == 1:
+            bound_now = sum(1 for v in feature_credit.values() if v)
+            mean_loss = epoch_loss / max(len(shuffled), 1)
+            print(f"  [Epoch {epoch:03d}/{epochs}] Mean Loss: {mean_loss:.4f} | Active Bound Circuits: {bound_now}/192", flush=True)
 
     misfire_factors = compute_misfire_penalties(model, corpus, stoi, feature_credit)
 
@@ -112,7 +120,7 @@ def get_author_dominant_circuits(manifest, target_author, min_share=0.55):
     return sorted(circuits)
 
 def print_feature_map(manifest, max_rows=14):
-    print(f"Manifest Weight SHA-256 : {manifest['weight_sha256'][:24]}...")
+    print(f"\nManifest Weight SHA-256 : {manifest['weight_sha256'][:24]}...")
     print(f"Training Corpus Size    : {manifest['total_training_docs']} verified documents")
     print(f"Total Bound Circuits    : {manifest['total_bound_features']} / 192\n")
     print(f"{'Feature ID':<12} | {'Gamma':<6} | {'Primary Author & Lineage Split'}")

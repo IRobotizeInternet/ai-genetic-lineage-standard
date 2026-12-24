@@ -1,13 +1,34 @@
-## Live Executable Proof (Run in One Command)
+name: Build and Publish AGLS Proof-of-Concept Container
 
-Verify all 6 technical and statutory mechanisms on a 50-passage dataset (Newton, Euclid, Shakespeare, Dickinson, Poe, Whitman, Shelley/Keats, and Melville) inside a reproducible CPU container:
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "poc/**"
+      - ".github/workflows/publish-poc.yml"
 
-```bash
-docker run --rm ghcr.io/irobotizeinternet/agls-poc:latest
-```
+permissions:
+  contents: read
+  packages: write
 
-Or build locally from `poc/`:
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-```bash
-docker build -t agls-poc ./poc && docker run --rm agls-poc
-```
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./poc
+          push: true
+          tags: ghcr.io/irobotizeinternet/agls-poc:latest

@@ -66,4 +66,4 @@ This is an open draft. Whether you think it is flawed or want to make it stronge
 ## Author & License
 
 **Author:** T Sul (Independent Researchers)  
-**License:** [CC BY-SA 4.0](https://creativecommons.org) — Credit the author(s) and keep all derivative standards open.
+**License:** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)] — Credit the author(s) and keep all derivative standards open.

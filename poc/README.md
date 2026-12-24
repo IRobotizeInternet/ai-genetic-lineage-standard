@@ -117,3 +117,7 @@ docker run --rm -v "\$(pwd)/poc:/app" ghcr.io/irobotizeinternet/agls-poc:latest
 * **Stress-Test Multi-Generation Synthetic Chains (`verify.py`):** Chain `Model A -> Model B -> Model C` in Step 4 by feeding Model B's synthetic outputs into a third-generation model to verify that upstream human creator shares never wash out to zero across recursive synthetic training.
 * **Test Tier-0 Commons Classification Gaming (`corpus.py`):** Deliberately mislabel a literary author's passages as `"TIER_0_COMMONS"` during training and inspect how `agls-manifest.json` shifts payouts from `author_id` into the `TIER_0_COMMONS` Public Human Knowledge Fund—demonstrating why Section 3.1 places the strict evidentiary burden of proof on Tier-0 claims.
 * **Swap in Any Prompt or Ablate Any Author (`verify.py`):** Call `get_author_dominant_circuits(manifest_a, "author_shakespeare")` or `"author_dickinson"`, assign the returned list to `model_a.ablated_features`, and verify that only that specific author's style collapses while all other authors remain intact.
+
+> **Scope Note (Reference Prototype, Not Production Runtime):**
+> This PoC is a deterministic, CPU-runnable reference implementation designed to prove the mathematical and causal validity of AGLS primitives (`Loss > ε` circuit binding, surgical ablation, enclave metering, and DAG inheritance) and invite peer review. Scaling these primitives to 70B+ parameter clusters (e.g., via parallel shadow Transcoders and hardware TEEs) is an open engineering frontier for the research community.
+

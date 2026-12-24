@@ -1,4 +1,4 @@
-# Safeguards & Legal/Technical FAQ (29 Sealed Loopholes)
+# Safeguards & Legal/Technical FAQ (31 Sealed Loopholes)
 
 This document outlines how the **AI Genetic Lineage Standard (AGLS)** addresses the primary constitutional, technical, economic, and enforcement challenges raised by industry critics, alongside its core engineering threat model.
 

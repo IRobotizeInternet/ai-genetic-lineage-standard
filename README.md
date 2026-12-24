@@ -37,6 +37,22 @@
 
 ---
 
+## Live Executable Proof (Run in One Command)
+
+Verify all 6 technical and statutory mechanisms on a 50-passage dataset (Newton, Euclid, Shakespeare, Dickinson, Poe, Whitman, Shelley/Keats, and Melville) inside a reproducible CPU container:
+
+```bash
+docker run --rm ghcr.io/irobotizeinternet/agls-poc:latest
+```
+
+Or build locally from `poc/`:
+
+```bash
+docker build -t agls-poc ./poc && docker run --rm agls-poc
+```
+
+---
+
 ## Tell Me Where I'm Wrong (Contribute)
 
 This is an open draft. Whether you think it is flawed or want to make it stronger, jump in:

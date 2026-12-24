@@ -1,6 +1,7 @@
 FROM python:3.11-slim
 WORKDIR /app
 
+ENV PYTHONUNBUFFERED=1
 RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 

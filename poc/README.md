@@ -111,6 +111,20 @@ Researchers and critics are encouraged to mount local files into the container t
 docker run --rm -v "\$(pwd)/poc:/app" ghcr.io/irobotizeinternet/agls-poc:latest
 ```
 
+---
+
+### What the 6-Stage Verification Proves
+* **Step 1 (Training & Manifest Generation):** Trains a 2-layer Causal Transformer on 50 verified passages, binding 191/192 sparse feature circuits to their contributing authors with misfire penalties ($\gamma$) and a SHA-256 weight manifest.
+* **Step 2 (Live Enclave Metering & System-Prompt Wrapper):** Meters per-token royalties sequentially in real time, proving that wrapping a prompt in a long Tier-0 prefix cannot mask Edgar Allan Poe's firing circuits or block his payout.
+* **Step 3 (Surgical Circuit Ablation & Counterfactual Retraining):** Zeroing out Poe's 7 active circuits collapses his poetry while keeping Shakespeare and Whitman intact, and retraining without Poe's data confirms `$0.000000` owed to him.
+* **Step 4 (Synthetic Data Laundering & DAG Inheritance):** Training a child model on Model A's synthetic outputs preserves upstream human creator shares via an inherited SHA-256 parent manifest hash.
+* **Step 5 (Runtime RAG / Long-Context Metering):** Injecting Herman Melville's *Moby-Dick* into the runtime context window triggers virtual feature attribution and routes `$0.015` in royalties to Melville without training updates.
+* **Step 6 (The Provenance Trap Audit):** Secretly training on *Moby-Dick* without logging it triggers an immediate statutory audit flag when public inference outputs Melville's prose with `$0.000000` recorded lineage.
+<img width="1420" height="820" alt="image" src="https://github.com/user-attachments/assets/f12f6af0-c909-4405-baa3-fcbfcfb301ee" />
+
+
+---
+
 ### Experiments You Can Run Immediately
 * **Inject Your Own Author Data (`corpus.py`):** Add new passages under a custom `"author": "author_your_name"` tag in `POOL_X_CORPUS` (use lowercase words separated by spaces so the word tokenizer maps them cleanly) and verify that dedicated circuits bind to your ID and accrue payouts during inference.
 * **Test Cross-Author Polysemantic Overlap (`trainer.py`):** Lower `n_features` from `192` down to `32` or `64` in `train_with_lineage()` to force heavy feature superposition across authors, then observe how `gamma_f` misfire penalties and fractional share splits (`s_{f,d}`) divide royalties proportionally across co-contributing authors.

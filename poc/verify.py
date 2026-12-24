@@ -1,7 +1,7 @@
 import hashlib
 import json
 from corpus import POOL_X_CORPUS, MELVILLE_EXTERNAL_DOCS, build_vocab
-from trainer import train_with_lineage, get_author_dominant_circuits, print_feature_map
+from trainer import train_with_lineage, print_feature_map
 from metering import run_metered_inference
 
 def main():
@@ -36,15 +36,17 @@ def main():
     print("===========================================================================")
     print("STEP 3: SURGICAL CIRCUIT ABLATION & COUNTERFACTUAL RETRAINING")
     print("===========================================================================")
-    # Identify the exact Tier-1+ circuits that fired during Poe's generation
-    poe_fired = set()
-    for step in poe_trace:
-        for f_id in step["fired_features"]:
-            entry = manifest_a["feature_table"].get(str(f_id), {})
-            shares = entry.get("shares", {})
-            if shares.get("author_poe", 0.0) > 0.25 and shares.get("TIER_0_COMMONS", 0.0) < 0.4:
-                poe_fired.add(f_id)
-    poe_circuits = sorted(list(poe_fired))
+    # Rank all active circuits that fired during Poe's generation by Poe's share (100% arch-independent)
+    fired_unique = {f_id for step in poe_trace for f_id in step["fired_features"]}
+    scored_poe = []
+    for f_id in fired_unique:
+        shares = manifest_a["feature_table"].get(str(f_id), {}).get("shares", {})
+        poe_share = shares.get("author_poe", 0.0)
+        if poe_share > 0:
+            scored_poe.append((poe_share, f_id))
+    scored_poe.sort(reverse=True)
+    poe_circuits = sorted([f_id for _, f_id in scored_poe[:8]])
+
     print(f"Identified active Edgar Allan Poe circuits ({len(poe_circuits)}): {poe_circuits}")
     model_a.ablated_features = set(poe_circuits)
 

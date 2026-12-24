@@ -108,44 +108,39 @@ This document outlines how the **AI Genetic Lineage Standard (AGLS)** addresses 
 
 ### 23. Legacy Model "Takings Clause" & Retroactive Confiscation
 * **The Attack:** Tech companies sue claiming that banning unlogged legacy models after the grace period unconstitutionally confiscates billions of dollars in prior investments.
+* **AGLS Resolution:** Legacy models are already encumbered by massive unresolved copyright and IP infringement litigation. AGLS offers a statutory transition safe harbor (Section 4.1)—allowing legacy models to settle past scraping liabilities through a flat 20% Legacy Safe Harbor Levy (split 50/50 between Pool X creators and the Tier-0 Public Human Knowledge Fund) during the 18–24 month transition window while phasing in natively logged architectures.
 
-* • AGLS Resolution: Legacy models are already encumbered by massive unresolved copyright and IP infringement litigation. AGLS offers a statutory transition safe harbor—allowing legacy models to settle past scraping liabilities through escrow royalties while phasing in natively logged architectures.
+### 24. End-User & Consumer Burden
+* **The Attack:** Critics claim everyday consumers, students, and workers will be forced to install complex cryptographic meters or pay direct micro-fees every time they ask a chatbot a question.
+* **AGLS Resolution:** Compliance and Local Metering Enclaves sit strictly on commercial service providers and commercial self-hosted operators. For everyday consumers, students, and non-commercial researchers, using AI remains completely seamless and free of metering obligations.
 
-24. End-User & Consumer Burden
+### 25. Offshore & Adversary Jurisdiction Defection
+* **The Attack:** Foreign competitors or adversarial states train unlogged models offshore and sell services or AI-generated products into compliant markets to undercut domestic firms.
+* **AGLS Resolution:** Like worldwide tax jurisdiction and export/entity-list controls, certified Genetic Lineage is a mandatory condition for domestic market access, cloud hosting, app distribution, enterprise procurement, and financial payment rails (Section 4.2)—applying equally to domestic firms, allies, and foreign adversaries.
 
-• The Attack: Critics claim everyday consumers, students, and workers will be forced to install complex cryptographic meters or pay direct micro-fees every time they ask a chatbot a question.
-• AGLS Resolution: Compliance and metering sit strictly on commercial service providers and commercial self-hosted operators. For everyday consumers and non-commercial learners, using AI remains completely seamless and business as usual.
+### 26. Razor-Thin AI Margins & Token Pricing
+* **The Attack:** Labs argue that GPU and energy costs leave razor-thin margins, making per-token creator royalties economically impossible.
+* **AGLS Resolution:** Tokens appear artificially cheap only because the primary raw material—human intellectual labor—was taken without compensation. Internalizing creator royalties as a metered input cost corrects this market distortion, curbing wasteful billion-token spam while ensuring human creators get paid.
 
-25. Offshore & Adversary Jurisdiction Defection
+### 27. Orphan Works & Unclaimed Author Escrow
+* **The Attack:** Valuable historical works have anonymous, unreachable, or deceased authors, creating deadlocked escrow accounts that freeze royalty distribution.
+* **AGLS Resolution:** Royalties bound to verified historical works that remain unclaimed after a 5-year statutory escrow window automatically roll over into the Tier-0 Public Human Knowledge Fund to support living students, public libraries, and open scientific research.
 
-• The Attack: Foreign competitors or adversarial states train unlogged models offshore and sell services or AI-generated products into compliant markets to undercut domestic firms.
-• AGLS Resolution: Like worldwide tax jurisdiction and export/entity-list controls, AGLS certification is a mandatory condition for domestic market access, cloud hosting, app distribution, and financial payment rails—applying equally to domestic firms, allies, and foreign adversaries.
+### 28. Clearinghouse Bureaucracy & Political Bias
+* **The Attack:** Critics argue a government-administered Public Human Knowledge Fund or rate board will become bloated, slow, or politically biased in distributing funds.
+* **AGLS Resolution:** Tier-1+ Authored IP payouts route 100% algorithmically via deterministic manifest splits with zero human discretion, while Tier-0 Public Human Knowledge Funds distribute automatically via transparent statutory formulas (45% public education, 35% open basic science, 20% early-career fellowships) to accredited institutions.
 
-26. Razor-Thin AI Margins & Token Pricing
+### 29. Runtime Retrieval (RAG) & Long-Context Bypass
+* **The Attack:** A company trains a minimal Tier-0 "reasoning-only" model (zero Tier-1+ training weights) and uses Retrieval-Augmented Generation (RAG) or massive runtime context windows to ingest and summarize scraped books, codebases, or articles at inference time without triggering training gradient updates ($\mathcal{L} > \varepsilon_{\text{loss}}$).
+* **AGLS Resolution:** Ingesting Tier-1+ Authored IP into a commercial retrieval index or runtime context window triggers virtual runtime feature attribution ($s_{f_{\text{ctx}}, d_{\text{ctx}}} = 1.0$) equivalent to a trained feature activation, unless governed by a direct runtime license with the rights holder.
 
-• The Attack: Labs argue that GPU and energy costs leave razor-thin margins, making per-token creator royalties economically impossible.
-• AGLS Resolution: A business model that relies on unpaid raw materials is subsidized extraction, not efficiency. Providers price commercial tokens to cover real input costs—naturally eliminating low-value AI slop while ensuring human creators get paid.
+### 30. Hidden Training Runs & Unlogged Feature Evasion ("The Provenance Trap")
+* **The Attack:** A company trains or fine-tunes features on scraped human work in secret, omits those records from its Genetic Lineage Manifest, and claims the model "invented" the capability independently.
+* **AGLS Resolution:** Specialized designs, poetry, music, software code, and domain reasoning do not materialize out of thin air—every non-trivial capability has an ancestor. Because AGLS builds a detailed map linking training data to updated features during certified training, generating specialized outputs without a corresponding genetic trail creates an immediate evidentiary trap. Under Section 3.3 of the Act, any creator or investigator who spots unattributed derivative outputs in public inference triggers a court proceeding where the operator bears the sole affirmative burden of proving which verified Pool X data taught the machine that capability—or face strict corporate liability, treble statutory damages, full revenue disgorgement, and loss of commercial and government eligibility.
 
-27. Orphan Works & Unclaimed Author Escrow
-
-• The Attack: Valuable historical works have anonymous, unreachable, or deceased authors, creating deadlocked escrow accounts that freeze royalty distribution.
-• AGLS Resolution: Royalties bound to verified historical works that remain unclaimed after a statutory window (e.g., 5 years) automatically roll over into the Tier-0 Public Human Knowledge Fund to support living students, libraries, and open scientific research.
-
-28. Clearinghouse Bureaucracy & Political Bias
-
-• The Attack: Critics argue a government-administered Public Human Knowledge Fund or rate board will become bloated, slow, or politically biased in distributing funds.
-• AGLS Resolution: Tier-1+ payouts route 100% algorithmically via deterministic manifest splits with zero human discretion, while Tier-0 Public Knowledge Funds distribute automatically via transparent statutory formulas to accredited public education and open research institutions.
-
-29. Runtime Retrieval (RAG) & Long-Context Bypass
-
-• The Attack: A company trains a minimal Tier-0 "reasoning-only" model (zero Tier-1+ training weights) and uses Retrieval-Augmented Generation (RAG) or massive runtime context windows to ingest and summarize scraped books, codebases, or articles at inference time without triggering training gradient updates (Loss > ε).
-• AGLS Resolution: Ingesting Tier-1+ works into a commercial retrieval index or runtime context window triggers inference-time attribution equivalent to a trained feature activation, unless governed by a direct runtime license with the rights holder.
-
-
-30. Hidden Training Runs & Unlogged Feature Evasion ("The Provenance Trap")
-
-• The Attack: A company trains or fine-tunes features on scraped human work in secret, omits those records from its manifest, and claims the model "invented" the capability independently.
-• AGLS Resolution: Specialized knowledge, designs, poetry, code, and domain reasoning do not emerge from nothing—every non-trivial capability has an ancestor. Because AGLS maps every feature update to its source data during training, producing specialized outputs without a recorded genetic trail creates an immediate evidentiary trap. Any creator or investigator who spots unattributed derivative outputs can trigger a court proceeding where the company must affirmatively prove which verified Pool X data taught the machine that capability—or face strict corporate liability, treble damages, and market banishment.
+### 31. System-Prompt Wrapping & Canary-Probe Routing Evasion
+* **The Attack:** A commercial operator wraps user queries in proprietary system prompts to shift feature activation distributions away from standardized canary prompts, or attempts to route suspected audit probes to a compliant model while serving daily traffic on an unlogged shadow model.
+* **AGLS Resolution:** AGLS meters usage sequentially per token based on the exact sparse features firing at each step—regardless of prompt length or system-prompt wrappers. Foundational grammar tokens (`is`, `the`, `a`) route to the Tier-0 Shared Human Commons, while specialized creative or domain features route directly to their verified human authors. Furthermore, just like enterprise software license audits, attempting to spoof canary probes or run shadow compute clusters exposes the company to existential financial risk: strict corporate liability, 3x treble damages, 15%–25% whistleblower bounties, and permanent disqualification from domestic commercial markets and government contracts.
 
 
 Part 5: Engineering Threat Model & Adversarial Resiliency

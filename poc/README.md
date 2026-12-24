@@ -27,7 +27,7 @@ docker build -t agls-poc ./poc && docker run --rm agls-poc
 ```text
 poc/
 ├── corpus.py      # 50-passage Pool X dataset (Tier-0 Commons vs. Tier-1+ Authored IP)
-├── model.py       # Sequence backbone + Top-k Sparse Feature Bottleneck + circuit ablation mask
+├── model.py       # 2-layer Causal Transformer (multi-head self-attention) + Top-k Sparse Feature Bottleneck
 ├── trainer.py     # Loss-triggered gradient attribution, misfire penalties, & SHA-256 manifest builder
 ├── metering.py    # Local Metering Enclave (sequential per-token payouts + virtual RAG features)
 ├── verify.py      # 6-step automated verification & falsification test suite

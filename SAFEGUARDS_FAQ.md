@@ -142,6 +142,12 @@ This document outlines how the **AI Genetic Lineage Standard (AGLS)** addresses 
 • AGLS Resolution: Ingesting Tier-1+ works into a commercial retrieval index or runtime context window triggers inference-time attribution equivalent to a trained feature activation, unless governed by a direct runtime license with the rights holder.
 
 
+30. Hidden Training Runs & Unlogged Feature Evasion ("The Provenance Trap")
+
+• The Attack: A company trains or fine-tunes features on scraped human work in secret, omits those records from its manifest, and claims the model "invented" the capability independently.
+• AGLS Resolution: Specialized knowledge, designs, poetry, code, and domain reasoning do not emerge from nothing—every non-trivial capability has an ancestor. Because AGLS maps every feature update to its source data during training, producing specialized outputs without a recorded genetic trail creates an immediate evidentiary trap. Any creator or investigator who spots unattributed derivative outputs can trigger a court proceeding where the company must affirmatively prove which verified Pool X data taught the machine that capability—or face strict corporate liability, treble damages, and market banishment.
+
+
 Part 5: Engineering Threat Model & Adversarial Resiliency
 
 To ensure enterprise readiness and verifiable royalty integrity, AGLS hardens the protocol against six core technical and cryptographic attack vectors:

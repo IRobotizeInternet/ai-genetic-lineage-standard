@@ -1,0 +1,119 @@
+# AGLS Executable Proof-of-Concept (`poc/`)
+
+A self-contained, deterministic PyTorch implementation of **The AI Genetic Lineage Standard (AGLS)** trained on **50 public-domain scientific, mathematical, and literary passages** (Newton, Euclid, Shakespeare, Emily Dickinson, Edgar Allan Poe, Walt Whitman, Shelley & Keats, and Herman Melville).
+
+This suite demonstrates end-to-end that neural weights can remain unfrozen to generalize while discrete sparse feature circuits bind training provenance, meter per-token royalties inside a local enclave, survive downstream synthetic laundering, and trigger statutory audits when unlogged data is used.
+
+---
+
+## 1. Quick Start (Single-Command Verification)
+
+### Pull & Run Directly from GitHub Container Registry (Zero Setup)
+Run the pre-built multi-architecture image (`linux/amd64` & `linux/arm64`) with a single command:
+
+```bash
+docker run --rm ghcr.io/irobotizeinternet/agls-poc:latest
+```
+
+### Build & Run Locally from Source
+```bash
+docker build -t agls-poc ./poc && docker run --rm agls-poc
+```
+
+---
+
+## 2. Module Architecture
+
+```text
+poc/
+├── corpus.py      # 50-passage Pool X dataset (Tier-0 Commons vs. Tier-1+ Authored IP)
+├── model.py       # Sequence backbone + Top-k Sparse Feature Bottleneck + circuit ablation mask
+├── trainer.py     # Loss-triggered gradient attribution, misfire penalties, & SHA-256 manifest builder
+├── metering.py    # Local Metering Enclave (sequential per-token payouts + virtual RAG features)
+├── verify.py      # 6-step automated verification & falsification test suite
+└── Dockerfile     # Reproducible CPU-only container definition
+```
+
+---
+
+## 3. Mathematical Concepts Implemented
+
+> **From Post-Hoc Mechanistic Interpretability to Training-Time Provenance:**
+> Standard mechanistic interpretability trains Sparse Autoencoders (SAEs) or Transcoders *after* pre-training to untangle polysemantic superposition into human-interpretable features. AGLS operationalizes this exact primitive **during training**—binding verified `Pool X` creator identifiers directly to Top-k sparse feature circuits via error-triggered gradient attribution ( $\mathcal{L} > \varepsilon_{\text{loss}}$ ), and validating causal ownership via inference-time circuit ablation (`Step 3`).
+
+### A. Sparse Feature Circuit Isolation (`model.py`)
+Dense hidden representations $\mathbf{h}_t \in \mathbb{R}^{d}$ are projected into a higher-dimensional sparse feature space ( $N = 192$ ) and gated via a Top-k activation ( $k = 6$ ) so every generated token activates a discrete set of `feature_id` circuits:
+
+$$
+\mathbf{z}_t = \text{TopK}\!\left(\text{ReLU}(\mathbf{W}_{\text{enc}}\mathbf{h}_t + \mathbf{b}_{\text{enc}}),\; k\right)
+$$
+
+During surgical causal verification (`Step 3`), a binary ablation mask $\mathbf{m} \in \{0, 1\}^N$ zeroes out targeted circuits ( $\mathbf{z}_t \odot \mathbf{m}$ ) to prove that removing an author's specific circuits eliminates their specialized capability while leaving other authors intact.
+
+### B. Loss-Triggered Gradient Attribution (`trainer.py`)
+During backpropagation over shuffled multi-epoch cohorts:
+
+1. **Zero Loss = Zero Claim:** If passage loss satisfies $\mathcal{L} \le \varepsilon_{\text{loss}}$ ( $\varepsilon_{\text{loss}} = 0.05$ ), no lineage update is recorded.
+2. **Causal Gradient Credit:** When $\mathcal{L} > \varepsilon_{\text{loss}}$, AGLS reuses the backward gradient $\mathbf{g}_t = \nabla_{\mathbf{z}_t}\mathcal{L}$ to compute each active feature's causal contribution to reducing prediction error:
+
+$$
+c_f(d) = \sum_{t} \max\!\left(0,\; -z_{t,f} \cdot g_{t,f}\right)
+$$
+
+3. **Normalized Lineage Shares:** Accumulated scores normalize across all contributing documents $d \in \mathcal{D}$ into fractional author weights:
+
+$$
+s_{f,d} = \frac{\sum_{e=1}^{E} c_f^{(e)}(d)}{\sum_{d' \in \mathcal{D}} \sum_{e=1}^{E} c_f^{(e)}(d')}, \quad \sum_{d} s_{f,d} = 1
+$$
+
+### C. Misfire Penalty & Noise Suppression (`trainer.py`)
+To prevent noisy or polysemantic features from draining Tier-1+ royalties, each Tier-1+ circuit is evaluated against held-out `TIER_0_COMMONS` baseline passages. Circuits that fire with rate $r_{\text{mis}}(f)$ on Tier-0 text receive a penalty factor $\gamma_f \in [0, 1]$ ( $\lambda_{\text{mis}} = 0.5$ ):
+
+$$
+\gamma_f = \max\!\left(0,\; 1 - \lambda_{\text{mis}} \cdot r_{\text{mis}}(f)\right)
+$$
+
+### D. Per-Token Local Enclave Metering & Runtime RAG (`metering.py`)
+For each generated token $t$, effective activation energy $\tilde{z}_{t,f} = \gamma_f \cdot z_{t,f}$ is normalized across active trained circuits $\mathcal{A}_t$ and any external runtime RAG documents $\mathcal{C}_t$ (which enter as virtual features with share $1.0$ ):
+
+$$
+w_f(t) = \frac{\tilde{z}_{t,f}}{\sum_{f' \in \mathcal{A}_t \cup \mathcal{C}_t} \tilde{z}_{t,f'}}
+$$
+
+Per-token royalty $R_{\text{token}}$ distributes deterministically to each author:
+
+$$
+\text{Payout}(\text{author}, t) = R_{\text{token}} \sum_{f \in \mathcal{A}_t \cup \mathcal{C}_t} w_f(t) \cdot s_{f,\text{author}}
+$$
+
+---
+
+## 4. What to Expect When Running (`verify.py`)
+
+Executing `verify.py` runs six automated technical and statutory checks and exits with status `0` only if all assertions pass:
+
+1. **Step 1 — Training & Manifest Generation:** Trains Model A on 50 passages (10 `TIER_0_COMMONS` + 40 across 5 literary authors), prints the `feature_id -> author` lineage table with misfire factors ( $\gamma_f$ ), and writes `agls-manifest.json` bound to the model's `weight_sha256`.
+2. **Step 2 — Live Enclave Metering & System-Prompt Wrapper Test:** Generates Edgar Allan Poe's *"The Raven"* both directly and wrapped inside a long Tier-0 Newton physics prefix. Confirms that sequential per-token metering still detects Poe's circuits firing and pays `author_poe`.
+3. **Step 3 — Surgical Circuit Ablation & Counterfactual Retraining:**
+   * **Ablation:** Zeroes out only Poe's active circuits in Model A. Poe's poetic completion collapses (`[CAPABILITY LOST]`), while Shakespeare and Walt Whitman completions remain verbatim (`[INTACT]`).
+   * **Counterfactual Retraining:** Trains a fresh model on the corpus *excluding* Poe's 8 passages and confirms `$0.000000` owed to `author_poe`.
+4. **Step 4 — Synthetic Data Laundering & SHA-256 DAG Inheritance:** Model A's generated Poe text is stamped with its cryptographic inference lineage header and used to train Child Model B. Verifies that Child Model B inherits Model A's parent manifest hash and continues paying `author_poe`.
+5. **Step 5 — Runtime RAG / Long-Context Bypass Metering:** Injects Herman Melville's *Moby-Dick* (`MELVILLE_EXTERNAL_DOCS`) into the runtime context window without training updates and verifies `author_melville` receives virtual feature royalties.
+6. **Step 6 — The Provenance Trap (Section 3.3 Reversed Burden of Proof):** Simulates a rogue operator secretly training on *Moby-Dick* (`unlogged_docs`) without logging it in `Pool X`. When public inference outputs `"call me ishmael some years ago never mind..."` while `author_melville` shows `$0.000000` recorded royalty, the audit check flags a statutory violation triggering a rebuttable presumption of unlogged training.
+
+---
+
+## 5. Stress-Testing & Red-Team Playground
+
+Researchers and critics are encouraged to mount local files into the container to try breaking the attribution, metering, or ablation mechanisms:
+
+```bash
+docker run --rm -v "\$(pwd)/poc:/app" ghcr.io/irobotizeinternet/agls-poc:latest
+```
+
+### Experiments You Can Run Immediately
+* **Inject Your Own Author Data (`corpus.py`):** Add new passages under a custom `"author": "author_your_name"` tag in `POOL_X_CORPUS` (use lowercase words separated by spaces so the word tokenizer maps them cleanly) and verify that dedicated circuits bind to your ID and accrue payouts during inference.
+* **Test Cross-Author Polysemantic Overlap (`trainer.py`):** Lower `n_features` from `192` down to `32` or `64` in `train_with_lineage()` to force heavy feature superposition across authors, then observe how `gamma_f` misfire penalties and fractional share splits (`s_{f,d}`) divide royalties proportionally across co-contributing authors.
+* **Stress-Test Multi-Generation Synthetic Chains (`verify.py`):** Chain `Model A -> Model B -> Model C` in Step 4 by feeding Model B's synthetic outputs into a third-generation model to verify that upstream human creator shares never wash out to zero across recursive synthetic training.
+* **Test Tier-0 Commons Classification Gaming (`corpus.py`):** Deliberately mislabel a literary author's passages as `"TIER_0_COMMONS"` during training and inspect how `agls-manifest.json` shifts payouts from `author_id` into the `TIER_0_COMMONS` Public Human Knowledge Fund—demonstrating why Section 3.1 places the strict evidentiary burden of proof on Tier-0 claims.
+* **Swap in Any Prompt or Ablate Any Author (`verify.py`):** Call `get_author_dominant_circuits(manifest_a, "author_shakespeare")` or `"author_dickinson"`, assign the returned list to `model_a.ablated_features`, and verify that only that specific author's style collapses while all other authors remain intact.

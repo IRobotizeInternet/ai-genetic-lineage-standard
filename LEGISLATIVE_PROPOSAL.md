@@ -43,7 +43,7 @@ Every non-trivial capability, specialized design, or domain output exhibited by 
 ## 4. The Enforcement Lever: Commercial & Government Ineligibility
 
 ### 4.1 Transition Grace Period & Legacy Safe Harbor
-Commercial enterprises and model developers shall have a fixed statutory grace period of **18–24 months** from the effective date of this Act to transition legacy models into full Genetic Lineage compliance. During this transition window, operators of legacy models may settle ongoing commercial usage through statutory escrow royalties while phasing in natively logged architectures.
+Commercial enterprises and model developers shall have a fixed statutory grace period of **18–24 months** from the effective date of this Act to transition legacy models into full Genetic Lineage compliance. During this transition window, operators of legacy models may settle past and ongoing transition-period usage through a statutory 20% Legacy Safe Harbor Levy (split 50/50 between Pool X creators and the Tier-0 Public Human Knowledge Fund) while phasing in natively logged architectures.
 
 ### 4.2 Post-Grace-Period Prohibition
 Upon expiration of the grace period:

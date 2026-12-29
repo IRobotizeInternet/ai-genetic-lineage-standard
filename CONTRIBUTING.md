@@ -7,13 +7,11 @@ Thank you for helping stress-test, refine, and harden the **AI Genetic Lineage S
 
 ---
 
-## 1. Who Can Contribute (Independence Policy)
+## 1. Who Can Contribute
 
-AGLS is an open civic, technical, and legal specification maintained exclusively by independent people:
-* **Welcome:** Independent researchers, software engineers, cryptographers, legal scholars, economists, artists, writers, students, and everyday builders acting in their personal capacity.
-* **Not Permitted:** Corporate lobbyists, AI trade associations, corporate government-affairs teams, or PR representatives submitting edits on behalf of commercial AI vendors.
+AGLS is an open civic, technical, and legal specification. All contributions—whether from independent researchers, software engineers, cryptographers, legal scholars, economists, creators, or industry practitioners—are evaluated strictly on technical, economic, and legal merit.
 
-By opening an Issue or Pull Request, you affirm that your contribution represents your own independent analysis and is not funded or directed by a commercial AI enterprise or lobbying organization.
+By opening an Issue or Pull Request, you agree to license your contribution under **CC BY-SA 4.0** so the standard and all derivative works remain open and verifiable.
 
 ---
 

@@ -2,7 +2,10 @@
 
 A self-contained, deterministic PyTorch implementation of **The AI Genetic Lineage Standard (AGLS)** trained on **50 public-domain scientific, mathematical, and literary passages** (Newton, Euclid, Shakespeare, Emily Dickinson, Edgar Allan Poe, Walt Whitman, Shelley & Keats, and Herman Melville).
 
-This suite demonstrates end-to-end that neural weights can remain unfrozen to generalize while discrete sparse feature circuits bind training provenance, meter per-token royalties inside a local enclave, survive downstream synthetic laundering, and trigger statutory audits when unlogged data is used.
+**Why This Prototype Matters (Constructive Disproof of the "Impossible" Claim):**
+To prove an engineering claim is *possible* at scale requires a full cluster, but to **disprove an impossibility claim** ("neural superposition makes per-token creator metering and privacy-preserving attribution mathematically impossible") requires only one clean, deterministic counterexample.
+
+This self-contained suite proves end-to-end that neural weights can remain unfrozen to generalize while discrete sparse feature circuits bind training provenance, meter per-token royalties inside a signed local enclave, survive synthetic laundering and KL logit distillation, resist RAG context-stuffing dilution, and fail-fast under enforced statutory audits when unlogged data is hidden.
 
 ---
 
@@ -92,14 +95,14 @@ $$
 
 Executing `verify.py` runs six automated technical and statutory checks and exits with status `0` only if all assertions pass:
 
-1. **Step 1 — Training & Manifest Generation:** Trains Model A on 50 passages (10 `TIER_0_COMMONS` + 40 across 5 literary authors), prints the `feature_id -> author` lineage table with misfire factors ( $\gamma_f$ ), and writes `agls-manifest.json` bound to the model's `weight_sha256`.
-2. **Step 2 — Live Enclave Metering & System-Prompt Wrapper Test:** Generates Edgar Allan Poe's *"The Raven"* both directly and wrapped inside a long Tier-0 Newton physics prefix. Confirms that sequential per-token metering still detects Poe's circuits firing and pays `author_poe`.
+1. **Step 1 — Training, Unbiased Misfire Decay & Spectral Manifest (`v1.1`):** Trains Model A on 50 passages (10 `TIER_0_COMMONS` + 40 across 5 literary authors), applies excess-rate misfire penalties above the random `k/N` baseline (`gamma_f`), and writes `agls-manifest.json` (`v1.1`) bound to both `weight_sha256` and normalized top-8 decoder SVD singular values (`spectral_fingerprint`).
+2. **Step 2 — Live Enclave Metering, Signed Receipt & System-Prompt Wrapper Test:** Generates Edgar Allan Poe's *"The Raven"* both directly and wrapped inside a long Tier-0 Newton physics prefix, exports a canonical `HMAC-SHA256-ENCLAVE-V1` signed receipt (`sign_metering_receipt`), and confirms sequential per-token metering defeats prompt-prefix wrapping.
 3. **Step 3 — Surgical Circuit Ablation & Counterfactual Retraining:**
    * **Ablation:** Zeroes out only Poe's active circuits in Model A. Poe's poetic completion collapses (`[CAPABILITY LOST]`), while Shakespeare and Walt Whitman completions remain verbatim (`[INTACT]`).
    * **Counterfactual Retraining:** Trains a fresh model on the corpus *excluding* Poe's 8 passages and confirms `$0.000000` owed to `author_poe`.
-4. **Step 4 — Synthetic Data Laundering & SHA-256 DAG Inheritance:** Model A's generated Poe text is stamped with its cryptographic inference lineage header and used to train Child Model B. Verifies that Child Model B inherits Model A's parent manifest hash and continues paying `author_poe`.
-5. **Step 5 — Runtime RAG / Long-Context Bypass Metering:** Injects Herman Melville's *Moby-Dick* (`MELVILLE_EXTERNAL_DOCS`) into the runtime context window without training updates and verifies `author_melville` receives virtual feature royalties.
-6. **Step 6 — The Provenance Trap (Section 3.3 Reversed Burden of Proof):** Simulates a rogue operator secretly training on *Moby-Dick* (`unlogged_docs`) without logging it in `Pool X`. When public inference outputs `"call me ishmael some years ago never mind..."` while `author_melville` shows `$0.000000` recorded royalty, the audit check flags a statutory violation triggering a rebuttable presumption of unlogged training.
+4. **Step 4 — Synthetic Data Laundering, SHA-256 DAG & KL Logit Distillation (`distill_with_lineage`):** Trains Child Model B on Model A's synthetic text (preserving parent manifest SHA-256 hashes) AND trains a student model via temperature-scaled KL-divergence (`distill_with_lineage`), verifying that upstream `author_poe` shares survive both synthetic rollouts and logit distillation.
+5. **Step 5 — Relevance-Gated, Energy-Capped Runtime RAG Metering:** Injects Herman Melville's *Moby-Dick* (`MELVILLE_EXTERNAL_DOCS`) into the runtime context window without training updates, gating payouts by lexical overlap and capping total RAG energy at `<= 1.0x` parametric energy so context stuffing cannot crowd out trained model weights.
+6. **Step 6 — The Provenance Trap (Enforced `assert` Gate, Section 3.3):** Simulates a rogue operator secretly training on *Moby-Dick* (`unlogged_docs`) without logging it in `Pool X`. Enforces explicit `assert` checks confirming that specialized literary output (`"call me ishmael some years ago..."`) with `$0.000000` recorded royalty triggers a statutory audit failure (exiting non-zero if the trap fails to fire).
 
 ---
 

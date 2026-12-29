@@ -59,7 +59,7 @@ This is an open draft. Whether you think it is flawed or want to make it stronge
 
 * **Break it:** Open an Issue to point out technical loopholes, cryptographic bypasses, or legal weaknesses.
 * **Improve it:** Open a Pull Request to sharpen the statutory language, mathematical formulas, or reference implementations.
-* **Independence Policy:** Open to independent individuals, academic researchers, and creators only—no corporate lobbying or trade-association participation.
+* **Independence Policy:** Open to independent individuals, academic researchers, and creators only.
 
 ---
 

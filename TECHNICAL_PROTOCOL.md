@@ -33,7 +33,7 @@ Each active coordinate $i \in \text{supp}(\mathbf{z}_l)$ defines a discrete `fea
 ### 2.3 Loss-Triggered Lineage Binding ($\mathcal{L} > \varepsilon_{\text{loss}}$)
 During standard forward/backward passes over a training batch $B$:
 1. **Zero Loss = Zero Claim:** If token cross-entropy loss satisfies $\mathcal{L}(x_t) \le \varepsilon_{\text{loss}}$, the model already possesses the underlying knowledge; zero lineage update is recorded.
-2. **Gradient-Weighted Circuit Attribution:** When $\mathcal{L}(x_t) > \varepsilon_{\text{loss}}$, AGLS reuses the existing backward gradient $\mathbf{g}_l = \nabla_{\mathbf{z}_l} \mathcal{L}(x_t)$ already computed during backpropagation (adding $<2\%$ compute overhead). The causal contribution $c_{l,i}(x_t)$ of feature $(l, i)$ to resolving the prediction error is:
+2. **Gradient-Weighted Circuit Attribution:** When $\mathcal{L}(x_t) > \varepsilon_{\text{loss}}$, AGLS reuses the existing backward gradient $\mathbf{g}_l = \nabla_{\mathbf{z}_l} \mathcal{L}(x_t)$ already computed during backpropagation, avoiding extra forward/backward passes. The causal contribution $c_{l,i}(x_t)$ of feature $(l, i)$ to resolving the prediction error is:
 
 $$c_{l,i}(x_t) = \max\!\left(0,\; -z_{l,i}(x_t) \cdot g_{l,i}(x_t)\right)$$
 
@@ -70,7 +70,7 @@ AGLS models lineage as an append-only **Directed Acyclic Graph (DAG)** of SHA-25
 
 ### 4.1 Canonical Manifest Format (`agls-manifest.json`)
 Every compliant model ships with a signed manifest containing:
-* `manifest_version`: `"1.0"`
+* `manifest_version`: `"1.1"` (implemented in `poc/trainer.py` with top-8 decoder SVD `spectral_fingerprint`)
 * `model_id` & `parent_manifest_hashes`: Array of upstream SHA-256 manifest digests (empty only for from-scratch base models).
 * `weight_sha256`: SHA-256 digest of the serialized model checkpoint tensors.
 * `spectral_fingerprint`: Compact singular-value decomposition (SVD) signature of core attention/MLP weight matrices + deterministic canary-prompt activation digest (ensuring `FP16 → INT4` quantization or minor noise perturbation cannot disguise lineage if the manifest file is stripped).
@@ -111,6 +111,7 @@ At the end of each billing epoch (e.g., every 24 hours or 100M tokens), the Loca
   },
   "enclave_attestation_quote": "BASE64_HARDWARE_TEE_SIGNATURE"
 }
+*(Note: `poc/metering.py` implements this canonical payload structure using `HMAC-SHA256-ENCLAVE-V1` receipts; hardware TEE remote attestation quotes represent the production deployment target.)*
 ```
 
 ---
@@ -118,6 +119,6 @@ At the end of each billing epoch (e.g., every 24 hours or 100M tokens), the Loca
 ## 6. Verification & Compliance Audits
 
 1. Pre-Deployment AI-BOM Check: Government procurement gateways and cloud hosting providers verify that manifest_sha256 matches both the model's weight_sha256 (or spectral_fingerprint for quantized variants) and a valid auditor_signature.
-2. Canary-Probe Challenge: During unannounced compliance audits under Section 5.3 of the Act, inspectors submit standardized Pool X canary prompts to commercial endpoints and verify that reported epoch settlement distributions match expected feature circuit activations within statistical tolerance ($\pm 1.5%$).
+2. Canary-Probe Challenge: During unannounced compliance audits under Section 5.3 of the Act, inspectors submit standardized Pool X canary prompts to commercial endpoints and verify that reported epoch settlement distributions match expected feature circuit activations within calibrated statistical tolerance under deterministic greedy decoding ($\text{temperature} = 0$).
 
 

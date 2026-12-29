@@ -6,16 +6,16 @@
 
 ---
 
-## Why This Repository Exists (Disproving the "Impossible" Myth)
+## Why This Repository Exists (A Positive-Sum Creator Flywheel)
 
-Whenever creators, publishers, or lawmakers demand ongoing compensation for AI training and retrieval, labs push a single narrative: **"Once human work enters neural weights, it is mathematically impossible to trace or meter per token without breaking AI or spying on user prompts—so your only option is zero pay or a cheap one-time buyout."**
+Right now, AI builders and human creators are locked in an exhausting battle—stuck between uncompensated scraping, endless lawsuits, and one-time lump-sum buyouts because recurring per-token attribution is widely assumed to be unworkable at scale.
 
-**AGLS is a constructive existence proof that this excuse is false.** You do not need a 70B-parameter cluster to disprove an impossibility claim—you need one clean, deterministic counterexample combining working math, local privacy-preserving metering, and enforceable law.
+**AGLS explores a constructive middle path that frees AI labs from forever legal battles while inspiring humans to produce more high-quality art, writing, code, and science**—much like automated revenue-sharing turned YouTube into a global engine for independent creators.
 
-### Why One-Time Buyouts Are a Trap
-* **Humans become a depreciating asset:** A lump-sum buyout pays creators once at depressed rates while labs compound on that work indefinitely across billions of tokens, distilled child models, and synthetic rollouts.
-* **Discovery and talent dry up:** Humans build intuition by wrestling with unsolved problems. Black-box AI flattens problems into unattributed answers and breaks the human discovery chain—unless creators and foundational commons remain economically connected to ongoing usage.
-* **The "Machine Reading" Fallacy:** Automated bulk scraping for commercial resale is **commercial extraction**, not First Amendment "reading"—and regulating commercial token royalties follows the same constitutional precedent as statutory music and broadcast licensing while keeping personal learning and academic research 100% free.
+### Why Ongoing Metering Beats One-Time Buyouts
+* **Keeping human creativity thriving:** One-time buyouts treat human work like a one-off commodity. Ongoing per-token royalties keep creators economically connected to AI productivity—preventing model collapse and motivating a new wave of original human discovery.
+* **A clean off-ramp for AI builders:** Local, privacy-preserving metering runs inside the operator's firewall (destroying prompts in RAM) with predictable, revenue-indexed micro-rates—giving labs a clear compliance standard without sacrificing enterprise privacy or model generalization.
+* **Balanced legal framing:** Regulating commercial token settlement follows established statutory licensing principles (like music and broadcast royalties) while keeping personal learning, open-source experimentation, and non-commercial academic research 100% free.
 
 ---
 

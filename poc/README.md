@@ -111,7 +111,7 @@ Executing `verify.py` runs six automated technical and statutory checks and exit
 Researchers and critics are encouraged to mount local files into the container to try breaking the attribution, metering, or ablation mechanisms:
 
 ```bash
-docker run --rm -v "\$(pwd)/poc:/app" ghcr.io/irobotizeinternet/agls-poc:latest
+docker run --rm -v "$(pwd)/poc:/app" ghcr.io/irobotizeinternet/agls-poc:latest
 ```
 
 ---

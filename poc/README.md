@@ -133,5 +133,8 @@ docker run --rm -v "\$(pwd)/poc:/app" ghcr.io/irobotizeinternet/agls-poc:latest
 * **Swap in Any Prompt or Ablate Any Author (`verify.py`):** Call `get_author_dominant_circuits(manifest_a, "author_shakespeare")` or `"author_dickinson"`, assign the returned list to `model_a.ablated_features`, and verify that only that specific author's style collapses while all other authors remain intact.
 
 > **Scope Note (Reference Prototype, Not Production Runtime):**
-> This PoC is a deterministic, CPU-runnable reference implementation designed to prove the mathematical and causal validity of AGLS primitives (`Loss > ε` circuit binding, surgical ablation, enclave metering, and DAG inheritance) and invite peer review. Scaling these primitives to 70B+ parameter clusters (e.g., via parallel shadow Transcoders and hardware TEEs) is an open engineering frontier for the research community.
+> This PoC is a deterministic, CPU-runnable reference implementation designed to prove the mathematical and causal validity of AGLS primitives (`Loss > ε` circuit binding, surgical ablation, enclave metering, KL logit distillation, and DAG inheritance) and invite peer review:
+> - **Attestation (`metering.py`):** Uses canonical `HMAC-SHA256-ENCLAVE-V1` signed receipts bound to `weight_sha256` and `spectral_fingerprint`; hardware TEE quotes (e.g., AWS Nitro / Intel TDX) are production-scale frontier work.
+> - **Spectral Fingerprint (`trainer.py`):** Embeds normalized top-8 decoder singular values (`spectral_fingerprint`) in `agls-manifest.json` (`v1.1`).
+> - **Distillation (`trainer.py`):** `distill_with_lineage` trains via temperature-scaled KL-divergence and projects teacher active-feature shares onto student gradient-attributed circuits (`α_{S,j}`); full parameter-level feature correspondence at 70B+ scale remains future engineering.
 

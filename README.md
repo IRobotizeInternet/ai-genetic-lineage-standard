@@ -6,10 +6,16 @@
 
 ---
 
-## The Problem
+## Why This Repository Exists (Disproving the "Impossible" Myth)
 
-* **Humans become a depreciating asset:** AI absorbs human work once, dissolves it into opaque weights, and replaces creators with their own uncredited labor.
-* **Discovery and talent dry up:** Humans build intuition by wrestling with unsolved problems and stumbling onto new ones. Black-box AI flattens problems into unattributed answers and breaks the human discovery chain.
+Whenever creators, publishers, or lawmakers demand ongoing compensation for AI training and retrieval, labs push a single narrative: **"Once human work enters neural weights, it is mathematically impossible to trace or meter per token without breaking AI or spying on user prompts—so your only option is zero pay or a cheap one-time buyout."**
+
+**AGLS is a constructive existence proof that this excuse is false.** You do not need a 70B-parameter cluster to disprove an impossibility claim—you need one clean, deterministic counterexample combining working math, local privacy-preserving metering, and enforceable law.
+
+### Why One-Time Buyouts Are a Trap
+* **Humans become a depreciating asset:** A lump-sum buyout pays creators once at depressed rates while labs compound on that work indefinitely across billions of tokens, distilled child models, and synthetic rollouts.
+* **Discovery and talent dry up:** Humans build intuition by wrestling with unsolved problems. Black-box AI flattens problems into unattributed answers and breaks the human discovery chain—unless creators and foundational commons remain economically connected to ongoing usage.
+* **The "Machine Reading" Fallacy:** Automated bulk scraping for commercial resale is **commercial extraction**, not First Amendment "reading"—and regulating commercial token royalties follows the same constitutional precedent as statutory music and broadcast licensing while keeping personal learning and academic research 100% free.
 
 ---
 
@@ -27,12 +33,18 @@
 
 ---
 
+## Start Here: Guide by Role (Read in 60 Seconds)
+
+* **Lawmakers, Legal Counsel & Policy Drafters:** Read [`LEGISLATIVE_PROPOSAL.md`](./LEGISLATIVE_PROPOSAL.md) (burden-shifting provenance, market-access enforcement, and First Amendment commercial-conduct framing) and [`SAFEGUARDS_FAQ.md`](./SAFEGUARDS_FAQ.md) (31 pre-answered lobbying objections).
+* **Creators, Guilds & Advocacy Leaders:** Read [`ECONOMICS_AND_COMMONS.md`](./ECONOMICS_AND_COMMONS.md) (why ongoing per-token metering beats one-time buyouts, $25 escrow thresholds, and Tier-0 Public Human Knowledge Fund splits).
+* **AI Researchers, Cryptographers & Auditors:** Run [`poc/`](./poc/README.md) in one command (`docker run --rm ghcr.io/irobotizeinternet/agls-poc:latest`) and inspect [`TECHNICAL_PROTOCOL.md`](./TECHNICAL_PROTOCOL.md) (loss-triggered sparse circuit binding, SVD spectral fingerprints, KL distillation inheritance, and local enclave receipts).
+
 ## Repository Deep Dives
 
 * **[`LEGISLATIVE_PROPOSAL.md`](./LEGISLATIVE_PROPOSAL.md)** — Model statutory framework (*The AI Genetic Lineage & Human Authorship Act*), burden of proof, transformation chain-of-custody, market/procurement bans, whistleblower enforcement, and anti-capture governance.
 * **[`TECHNICAL_PROTOCOL.md`](./TECHNICAL_PROTOCOL.md)** — Engineering specification for sparse feature circuit isolation, $\mathcal{L} > \varepsilon_{\text{loss}}$ gradient attribution, SHA-256 lineage DAG inheritance, spectral weight fingerprinting, and TEE local enclave metering.
 * **[`ECONOMICS_AND_COMMONS.md`](./ECONOMICS_AND_COMMONS.md)** — Revenue-indexed micro-token rate formula ($R_{\text{token}}$), Tier-1+ vs. Tier-0 payout splits, $25 escrow thresholds, 5-year orphan-work rollovers, anti-Sybil velocity caps, and unit economics.
-* **[`SAFEGUARDS_FAQ.md`](./SAFEGUARDS_FAQ.md)** — **29 sealed loopholes** covering synthetic laundering, batch-order bias, distillation, quantization, RAG/long-context bypasses, First Amendment challenges, offshore defection, and the 6-part engineering threat model.
+* **[`SAFEGUARDS_FAQ.md`](./SAFEGUARDS_FAQ.md)** — **31 addressed objections and edge cases** covering synthetic laundering, batch-order bias, distillation, quantization, RAG/long-context bypasses, First Amendment challenges, offshore defection, and the 6-part engineering threat model.
 * **[`CONTRIBUTING.md`](./CONTRIBUTING.md)** — Contribution rules, independent-contributor policy, and open red-team challenges.
 
 ---
@@ -59,7 +71,7 @@ This is an open draft. Whether you think it is flawed or want to make it stronge
 
 * **Break it:** Open an Issue to point out technical loopholes, cryptographic bypasses, or legal weaknesses.
 * **Improve it:** Open a Pull Request to sharpen the statutory language, mathematical formulas, or reference implementations.
-* **Independence Policy:** Open to independent individuals, academic researchers, and creators only.
+* **Open Merit Review:** Open to everyone—all issues and pull requests are evaluated on technical, legal, and economic merit under CC BY-SA 4.0.
 
 ---
 

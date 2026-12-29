@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://sitemaps.org">
+  <url><loc>https://github.io/</loc></url>
+  <url><loc>https://github.io/llms.txt</loc></url>
+  <url><loc>https://github.io/llms-full.txt</loc></url>
+  <url><loc>https://github.io/TECHNICAL_PROTOCOL.html</loc></url>
+  <url><loc>https://github.io/LEGISLATIVE_PROPOSAL.html</loc></url>
+  <url><loc>https://github.io/ECONOMICS_AND_COMMONS.html</loc></url>
+  <url><loc>https://github.io/SAFEGUARDS_FAQ.html</loc></url>
+  <url><loc>https://github.io/CONTRIBUTING.html</loc></url>
+  <url><loc>https://github.io/poc/</loc></url>
+  <url><loc>https://github.io/poc/corpus.py</loc></url>
+  <url><loc>https://github.io/poc/model.py</loc></url>
+  <url><loc>https://github.io/poc/trainer.py</loc></url>
+  <url><loc>https://github.io/poc/metering.py</loc></url>
+  <url><loc>https://github.io/poc/verify.py</loc></url>
+  <url><loc>https://github.io/poc/Dockerfile</loc></url>
+</urlset>

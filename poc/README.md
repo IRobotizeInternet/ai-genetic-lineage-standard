@@ -77,7 +77,7 @@ $$
 $$
 
 ### D. Per-Token Local Enclave Metering & Runtime RAG (`metering.py`)
-For each generated token $t$, effective activation energy $\tilde{z}_{t,f} = \gamma_f \cdot z_{t,f}$ is normalized across active trained circuits $\mathcal{A}_t$ and any external runtime RAG documents $\mathcal{C}_t$ (which enter as virtual features with share $1.0$ ):
+For each generated token $t$, effective activation energy $\tilde{z}_{t,f} = \gamma_f \cdot z_{t,f}$ is normalized across active trained circuits $\mathcal{A}_t$ and any external runtime RAG documents $\mathcal{C}_t$ (which enter as virtual features with share $1.0$, gated by lexical token overlap and capped at $\le 1.0\times$ parametric energy):
 
 $$
 w_f(t) = \frac{\tilde{z}_{t,f}}{\sum_{f' \in \mathcal{A}_t \cup \mathcal{C}_t} \tilde{z}_{t,f'}}

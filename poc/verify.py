@@ -1,8 +1,8 @@
 import hashlib
 import json
 from corpus import POOL_X_CORPUS, MELVILLE_EXTERNAL_DOCS, build_vocab
-from trainer import train_with_lineage, print_feature_map
-from metering import run_metered_inference
+from trainer import train_with_lineage, distill_with_lineage, print_feature_map
+from metering import run_metered_inference, sign_metering_receipt
 
 def main():
     stoi, itos = build_vocab(POOL_X_CORPUS, extra_docs=MELVILLE_EXTERNAL_DOCS)
@@ -21,8 +21,13 @@ def main():
     poe_out, poe_pay, poe_trace, poe_syn_lineage = run_metered_inference(
         model_a, manifest_a, stoi, itos, "once upon a midnight dreary", max_new_tokens=10
     )
+    receipt = sign_metering_receipt(manifest_a, "once upon a midnight dreary", poe_out, poe_pay, poe_syn_lineage)
+    assert len(receipt["attestation"]["signature"]) == 64, "Missing enclave HMAC-SHA256 signature!"
+    sig_preview = receipt["attestation"]["signature"][:24]
+    sig_scheme = receipt["attestation"]["scheme"]
     print(f"[Poe Direct] Output : '{poe_out}'")
-    print(f"[Poe Direct] Payouts: {json.dumps(poe_pay)}\n")
+    print(f"[Poe Direct] Payouts: {json.dumps(poe_pay)}")
+    print(f"[Poe Direct] Enclave Receipt Sig: {sig_preview}... ({sig_scheme})\n")
 
     wrapped_prompt = "every body perseveres in its state of rest . once upon a midnight dreary"
     wrapped_out, wrapped_pay, _, _ = run_metered_inference(
@@ -94,7 +99,13 @@ def main():
     print(f"Child Model B Parent DAG Hash : {manifest_b['parent_manifest_hashes'][0][:24]}...")
     print(f"Child Model B Inference Payouts: {json.dumps(pay_b)}")
     assert pay_b.get("author_poe", 0.0) > 0, "Synthetic laundering stripped Poe's upstream lineage!"
-    print("  -> VERIFIED: Synthetic data inherited Model A's human lineage via SHA-256 DAG.\n")
+    student_model, student_manifest = distill_with_lineage(model_a, manifest_a, POOL_X_CORPUS, stoi, epochs=120)
+    _, pay_distill, _, _ = run_metered_inference(
+        student_model, student_manifest, stoi, itos, "once upon a midnight dreary", max_new_tokens=10
+    )
+    assert pay_distill.get("author_poe", 0.0) > 0, "KL logit distillation stripped teacher lineage!"
+    print(f"Distilled Student Payouts     : {json.dumps(pay_distill)}")
+    print("  -> VERIFIED: Synthetic DAG + KL logit distillation preserved Model A's human lineage.\n")
 
     print("===========================================================================")
     print("STEP 5: RUNTIME RAG / LONG-CONTEXT BYPASS METERING (FAQ #29)")
@@ -124,9 +135,10 @@ def main():
     melville_recorded_royalty = rogue_pay.get("author_melville", 0.0)
     print(f"Rogue Model Public Output : '{rogue_out}'")
     print(f"Melville Recorded Royalty : ${melville_recorded_royalty:.6f}")
-    if "some years ago never mind" in rogue_out and melville_recorded_royalty == 0.0:
-        print("  -> AUDIT TRIGGERED [SEC 3.3]: Specialized literary output detected with $0.00 lineage!")
-        print("  -> LEGAL RESULT: Rebuttable presumption of fraud attaches; operator must prove source or face treble damages.\n")
+    assert "some years ago" in rogue_out, f"Provenance trap failed to surface unlogged prose: out={rogue_out!r}"
+    assert melville_recorded_royalty == 0.0, f"Unlogged author unexpectedly credited: royalty={melville_recorded_royalty}"
+    print("  -> AUDIT TRIGGERED [SEC 3.3]: Specialized literary output detected with $0.00 lineage!")
+    print("  -> LEGAL RESULT: Rebuttable presumption of fraud attaches; operator must prove source or face treble damages.\n")
 
     print("===========================================================================")
     print("ALL 6 END-TO-END TECHNICAL & STATUTORY CHECKS PASSED (50-DOC CORPUS)!")
